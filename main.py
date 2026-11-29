@@ -7,7 +7,7 @@ from result_writer import ResultWriter
 
 
 VARIANT = 21
-DATA_RECORD = 1  # Для варианта 21 берём данные 1-го варианта.
+DATA_RECORD = 1
 FOLDER = Path(__file__).parent
 
 
