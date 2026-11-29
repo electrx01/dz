@@ -16,6 +16,7 @@ class ResultWriter:
             for value in values:
                 ET.SubElement(section, item_name).text = f"{value:.9e}"
 
+        ET.indent(root, space="    ")
         xml = ET.tostring(root, encoding="unicode")
         Path(filename).write_text(
             '<?xml version="1.1" encoding="UTF-8" ?>\n' + xml,
