@@ -13,6 +13,6 @@ class ResultWriter:
             })
 
         Path(filename).write_text(
-            json.dumps({"data": rows}, ensure_ascii=False),
+            json.dumps({"data": rows}, indent=2, ensure_ascii=False),
             encoding="utf-8",
         )
