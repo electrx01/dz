@@ -7,16 +7,15 @@ from result_writer import ResultWriter
 
 
 VARIANT = 21
-DATA_RECORD = 1
 FOLDER = Path(__file__).parent
 
 
 def main():
-    diameter, fmin, fmax = DataReader(FOLDER / "task_rcs_01.toml").read(DATA_RECORD)
+    diameter, fmin, fmax = DataReader(FOLDER / "task_rcs_01.toml").read()
     frequencies, rcs = RCSCalculator().calculate(diameter, fmin, fmax)
     ResultPlotter().draw(frequencies, rcs, FOLDER / "rcs_plot.png")
     ResultWriter().save(frequencies, rcs, FOLDER / "rcs_result.json")
-    print(f"Вариант {VARIANT}, данные варианта {DATA_RECORD}.")
+    print(f"Вариант {VARIANT}: расчёт готов.")
     print("Файлы rcs_plot.png и rcs_result.json сохранены.")
 
 

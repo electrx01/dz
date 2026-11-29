@@ -6,12 +6,8 @@ class DataReader:
     def __init__(self, filename):
         self.filename = Path(filename)
 
-    def read(self, record):
+    def read(self):
         with self.filename.open("rb") as file:
-            rows = tomllib.load(file)["data"]
+            data = tomllib.load(file)["data"][0]
 
-        for row in rows:
-            if row["variant"] == record:
-                return float(row["D"]), float(row["fmin"]), float(row["fmax"])
-
-        raise ValueError(f"Строка {record} не найдена в файле параметров")
+        return float(data["D"]), float(data["fmin"]), float(data["fmax"])
