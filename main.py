@@ -7,7 +7,7 @@ from result_writer import ResultWriter
 
 
 VARIANT = 21
-DATA_RECORD = 1 
+DATA_RECORD = 1  # Для варианта 21 берём данные 1-го варианта.
 FOLDER = Path(__file__).parent
 
 
@@ -16,7 +16,7 @@ def main():
     frequencies, rcs = RCSCalculator().calculate(diameter, fmin, fmax)
     ResultPlotter().draw(frequencies, rcs, FOLDER / "rcs_plot.png")
     ResultWriter().save(frequencies, rcs, FOLDER / "rcs_result.json")
-    print(f"Вариант {VARIANT}: пример расчёта по записи № {DATA_RECORD}.")
+    print(f"Вариант {VARIANT}, данные варианта {DATA_RECORD}.")
     print("Файлы rcs_plot.png и rcs_result.json сохранены.")
 
 
